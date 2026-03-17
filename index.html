@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Vida!!!</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/logo-ville.png"
+      type="image/x-icon"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e3a8a",
+                900: "#0f172a",
+              },
+            },
+            fontFamily: {
+              heading: ["Playfair Display", "serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 12px 40px rgba(0,0,0,0.28)",
+              polaroid: "0 24px 60px rgba(0,0,0,0.35)",
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(24px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              floatSoft: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-6px)" },
+              },
+            },
+            animation: {
+              fadeUp: "fadeUp 0.9s ease-out both",
+              floatSoft: "floatSoft 6s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .content-layer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .film-grain::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.04) 0.6px,
+          transparent 0.6px
+        );
+        background-size: 12px 12px;
+        opacity: 0.25;
+        mix-blend-mode: soft-light;
+      }
+
+      .section-reveal {
+        animation: fadeUp 0.9s ease-out both;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-950 text-white font-body antialiased">
+    <div
+      id="intro-screen"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 text-center px-6"
+    >
+      <div class="max-w-xl space-y-6">
+        <h1 class="text-4xl md:text-5xl font-heading text-white">...</h1>
+
+        <p class="text-lg text-slate-300">uHUH!! Encontrou o cartão!</p>
+
+        <button
+          onclick="startExperience()"
+          class="rounded-200 bg-blue-500 px-8 py-4 text-white hover:bg-blue-400 transition"
+        >
+          Clique-me
+        </button>
+      </div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="content-layer">
+      <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.14),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(56,189,248,0.08),transparent_25%)]"
+        ></div>
+        <div
+          class="absolute top-0 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-blue-500/20 blur-3xl"
+        ></div>
+        <div
+          class="absolute bottom-0 right-0 h-[340px] w-[340px] rounded-full bg-sky-400/10 blur-3xl"
+        ></div>
+        <div
+          class="absolute top-1/3 left-0 h-[240px] w-[240px] rounded-full bg-indigo-500/10 blur-3xl"
+        ></div>
+      </div>
+
+      <header class="px-6">
+        <section
+          class="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center gap-10 py-16 text-center"
+        >
+          <div class="section-reveal space-y-6">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-blue-200 backdrop-blur"
+            >
+              <i data-lucide="gift" class="h-4 w-4"></i>
+              Um presente feito com carinho
+            </span>
+
+            <h1 class="font-heading text-5xl leading-tight md:text-7xl">
+              Feliz vida,
+              <span class="text-blue-300">meu amor</span>
+            </h1>
+
+            <p
+              class="mx-auto max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl"
+            ></p>
+            <div
+              class="mx-auto mt-6 max-w-2xl space-y-4 text-lg leading-8 text-slate-300"
+            >
+              <p>
+                Agora, começa mais um novo capítulo da sua história cheio de
+                novas experiências, aprendizados e momentos que ainda vão marcar
+                a sua vida.
+              </p>
+
+              <p>
+                Continue caminhando com coragem, cultivando seus sonhos e
+                valorizando cada pequena conquista ao longo do caminho.
+              </p>
+
+              <p>
+                Tenho muito orgulho da pessoa que você é hoje e fico feliz em
+                poder acompanhar tudo aquilo que você ainda vai se tornar.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="section-reveal relative w-full max-w-md animate-floatSoft overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-3 shadow-soft backdrop-blur"
+          >
+            <video
+              class="h-full w-full rounded-3xl object-cover"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            >
+              <source src="./assets/gato-bolo.mp4" type="video/mp4" />
+              Tem um gif muito fofo aqui, abre outro navegador, você não pode
+              não ver
+            </video>
+          </div>
+
+          <a
+            href="#mensagem"
+            class="section-reveal inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-medium text-white transition hover:bg-blue-400"
+          >
+            <i data-lucide="arrow-down" class="h-4 w-4"></i>
+            Começar
+          </a>
+        </section>
+      </header>
+
+      <main class="px-6">
+        <section id="mensagem" class="mx-auto max-w-4xl py-24">
+          <div
+            class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur md:p-12"
+          >
+            <h2 class="font-heading text-4xl text-blue-200 md:text-5xl">
+              20/20!!
+            </h2>
+
+            <div
+              class="mt-6 space-y-5 text-base leading-8 text-slate-300 md:text-lg"
+            >
+              <p>Uhu!! 20 anos!</p>
+              <p>
+                Talvez essa idade venha acompanhada de algumas preocupações.
+                Talvez você pense que já deveria ter conquistado certas coisas
+                ou estar em algum lugar específico na vida.
+              </p>
+
+              <p>
+                Mas na minha opinião, a verdade é que cada pessoa tem o seu
+                próprio tempo.
+              </p>
+
+              <p>
+                A vida não é uma corrida, e o valor de alguém nunca pode ser
+                medido comparando caminhos diferentes.
+              </p>
+
+              <p>
+                Eu admiro muito o seu esforço, a sua vontade de crescer e a
+                pessoa que você está se tornando. Tenho certeza de que muitas
+                coisas lindas ainda estão sendo preparadas para a sua vida.
+              </p>
+
+              <p>
+                20 anos não é atraso nenhum. Na verdade, é apenas o começo de
+                muitas histórias que ainda vão acontecer.
+              </p>
+
+              <p>
+                Essa nova fase não precisa ser vista como um peso, mas como mais
+                um passo de crescimento, aprendizado e novas responsabilidades.
+              </p>
+
+              <p>
+                E no meio de tudo isso, eu espero que você nunca esqueça de
+                olhar para trás e perceber o quanto já caminhou, o quanto já
+                cresceu e tudo o que já conquistou até aqui.
+              </p>
+
+              <p>
+                20 anos significa mais um ano de vida, mais um ano de história e
+                mais um ano de oportunidades para viver coisas incríveis.
+              </p>
+
+              <p>
+                Viva essa nova fase com determinação, mas também com leveza.
+              </p>
+
+              <p>
+                E eu tenho muita alegria de poder acompanhar tudo isso de perto.
+              </p>
+
+              <p>
+                E sempre que a comparação tentar aparecer, lembre-se de uma
+                frase muito conhecida do escritor
+                <strong>Theodore Roosevelt</strong>:
+              </p>
+
+              <p class="text-center italic text-blue-200">
+                “A comparação é o ladrão da alegria.”
+              </p>
+
+              <p class="text-center text-sm text-slate-400">
+                — Theodore Roosevelt
+              </p>
+
+              <p>
+                Então viva o seu tempo, construa a sua história e siga o seu
+                próprio caminho. Porque eu sei que coisas incríveis ainda estão
+                esperando por você.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-5xl py-8">
+          <div class="grid gap-6 md:grid-cols-3">
+            <article
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-200"
+              >
+                <i data-lucide="calendar-days" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold text-white">20 anos</h3>
+              <p class="mt-2 leading-7 text-slate-400">
+                Um novo ciclo começa agora. Uma idade que traz mais
+                responsabilidades e, às vezes, algumas preocupações também. Mas,
+                acima de tudo, traz novas oportunidades, novas portas para serem
+                abertas, novos caminhos e novas formas de enxergar o mundo.
+              </p>
+            </article>
+
+            <article
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-200"
+              >
+                <i data-lucide="images" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold text-white">Memórias</h3>
+              <p class="mt-2 leading-7 text-slate-400">
+                Um novo ano cheio de possibilidades, aventuras, aprendizados e
+                momentos especiais. Pequenas experiências que, com o tempo, se
+                tornam memórias bonitas para lembrar e sorrir. O importante é
+                nunca esquecer de viver, aproveitar e valorizar cada pedacinho
+                da jornada.
+              </p>
+            </article>
+
+            <article
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-200"
+              >
+                <i data-lucide="heart" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold text-white">Carinho</h3>
+              <p class="mt-2 leading-7 text-slate-400">
+                Hoje é o dia de alguém muito especial. Uma data que não é
+                importante apenas para quem faz aniversário, mas também para
+                todos que têm a sorte de fazer parte da sua vida. Porque quando
+                alguém especial existe, o dia dele acaba sendo especial para
+                muita gente também.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- NÚMEROS -->
+        <section class="mx-auto max-w-5xl py-20">
+          <div class="grid gap-6 md:grid-cols-3">
+            <div
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur"
+            >
+              <p class="text-sm uppercase tracking-[0.25em] text-slate-500">
+                idade
+              </p>
+              <p class="mt-4 font-heading text-5xl text-blue-200">20</p>
+              <p class="mt-3 text-slate-400">anos de uma história linda</p>
+            </div>
+
+            <div
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur"
+            >
+              <p class="text-sm uppercase tracking-[0.25em] text-slate-500">
+                memórias
+              </p>
+              <p class="mt-4 font-heading text-5xl text-blue-200">20</p>
+              <p class="mt-3 text-slate-400">momentos escolhidos com carinho</p>
+            </div>
+
+            <div
+              class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur"
+            >
+              <p class="text-sm uppercase tracking-[0.25em] text-slate-500">
+                pessoa
+              </p>
+              <p class="mt-4 font-heading text-5xl text-blue-200">1</p>
+              <p class="mt-3 text-slate-400">pessoa muito especial</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl py-24">
+          <div class="section-reveal mb-12 text-center">
+            <h2 class="font-heading text-4xl text-white md:text-5xl">
+              Momentos que guardo com carinho
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
+              Meus finais de semanas ficaram muito mais preciosos, muitos mais
+              felizes e cheios de significado com você.
+            </p>
+          </div>
+
+          <div
+            class="section-reveal rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur md:p-12"
+          >
+            <div class="flex flex-wrap items-center justify-center gap-8">
+              <div
+                class="inline-block rotate-[-6deg] rounded-sm bg-white p-3 pb-10 shadow-polaroid transition duration-300 hover:rotate-[-3deg] hover:-translate-y-1"
+              >
+                <img
+                  src="./assets/foto1.jpg"
+                  alt="Foto1"
+                  class="h-72 w-60 object-cover"
+                  loading="lazy"
+                />
+                <p class="mt-4 text-center font-heading text-lg text-slate-700">
+                  <strong><i>17 de agosto de 2025</i></strong>
+                </p>
+              </div>
+
+              <div
+                class="relative z-10 inline-block rotate-[2deg] rounded-sm bg-white p-3 pb-10 shadow-polaroid transition duration-300 hover:rotate-0 hover:-translate-y-1"
+              >
+                <img
+                  src="assets/foto2.jpg"
+                  alt="realmente uma pena se seu naveegador não rodou a imagem"
+                  class="h-80 w-64 object-cover"
+                  loading="lazy"
+                />
+                <p class="mt-4 text-center font-heading text-lg text-slate-700">
+                  <strong><i>18 de janeiro de 2026 </i></strong>
+                </p>
+              </div>
+
+              <div
+                class="inline-block rotate-[6deg] rounded-sm bg-white p-3 pb-10 shadow-polaroid transition duration-300 hover:rotate-[3deg] hover:-translate-y-1"
+              >
+                <img
+                  src="./assets/foto3.jpg"
+                  alt="Foto3"
+                  class="h-72 w-60 object-cover"
+                  loading="lazy"
+                />
+                <p class="mt-4 text-center font-heading text-lg text-slate-700">
+                  Você fez meus finais de <br />
+                  semana se tornarem muito <br />mais esperados
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl py-16">
+          <div
+            class="section-reveal grid items-center gap-8 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft backdrop-blur md:grid-cols-2 md:p-10"
+          >
+            <div class="relative overflow-hidden rounded-3xl film-grain">
+              <img
+                src="assets/3.jpg"
+                alt="Foto surpreendentemente top"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div>
+              <span
+                class="inline-flex items-center gap-2 rounded-full bg-blue-500/20 px-4 py-2 text-sm text-blue-200"
+              >
+                <i data-lucide="calendar-heart" class="h-4 w-4"></i>
+                Data especial
+              </span>
+
+              <h2 class="mt-5 font-heading text-4xl md:text-5xl">
+                20 de março
+              </h2>
+              <p class="mt-4 text-lg leading-8 text-slate-300">
+                (Siim, foto zuada mesmo :D. As melhores, e são as que consigo
+                tirar sua sem você perceber).
+              </p>
+
+              <p class="mt-4 text-lg leading-8 text-slate-300">
+                Hoje é o dia de uma pessoa incrível: determinada, inteligente e,
+                para a sua idade, muito sábia. Alguém estudioso, que sempre
+                busca aprender e crescer. Entre tantas qualidades, uma coisa é
+                certa: você se tornou alguém muito especial para mim.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
+                <div
+                  class="w-full max-w-[220px] overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-soft"
+                >
+                  <div
+                    class="border-b border-white/10 bg-blue-500 px-4 py-3 text-center text-sm font-medium uppercase tracking-[0.2em] text-white"
+                  >
+                    Março
+                  </div>
+                  <div class="px-6 py-8 text-center">
+                    <p class="font-heading text-6xl leading-none text-white">
+                      20
+                    </p>
+                    <p
+                      class="mt-3 text-sm uppercase tracking-[0.3em] text-slate-500"
+                    >
+                      Aniversário
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="flex-1 rounded-2xl border border-white/10 bg-slate-900/60 p-5"
+                >
+                  <p class="text-sm uppercase tracking-[0.2em] text-slate-500">
+                    Significado
+                  </p>
+                  <p class="mt-3 leading-7 text-slate-300">
+                    Um dia que marca o início de uma história muito especial. O
+                    nascimento de alguém que, com o tempo foi se moldando e se
+                    tornando essa pessoa maravilhosa que é hoje.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--<section class="mx-auto max-w-7xl py-24">
+          <div class="section-reveal mb-12 text-center">
+            <h2 class="font-heading text-4xl md:text-5xl">
+              20 anos, 20 momentos
+            </h2>
+            <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
+              20 fotos que representam um pedacinho da sua história.
+            </p>
+          </div>
+
+          <div
+            class="section-reveal grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+          >
+            <div
+              class="rotate-[-4deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-2deg]"
+            >
+              <img
+                src="assets/1.jpeg"
+                alt="Momento 1"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p
+                class="mt-4 text-center font-heading text-base text-slate-700"
+              ></p>
+            </div>
+
+            <div
+              class="rotate-[3deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[1deg]"
+            >
+              <img
+                src="assets/2.png"
+                alt="Momento 2"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                01 de março de 2026
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-2deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="assets/3.jpg"
+                alt="Momento 3"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 3
+              </p>
+            </div>
+
+            <div
+              class="rotate-[5deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[2deg]"
+            >
+              <img
+                src="4.jpg"
+                alt="Momento 4"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 4
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-5deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-2deg]"
+            >
+              <img
+                src="5.jpg"
+                alt="Momento 5"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 5
+              </p>
+            </div>
+
+            <div
+              class="rotate-[2deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="6.jpg"
+                alt="Momento 6"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 6
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-3deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-1deg]"
+            >
+              <img
+                src="7.jpg"
+                alt="Momento 7"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 7
+              </p>
+            </div>
+
+            <div
+              class="rotate-[4deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[2deg]"
+            >
+              <img
+                src="8.jpg"
+                alt="Momento 8"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 8
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-4deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-1deg]"
+            >
+              <img
+                src="9.jpg"
+                alt="Momento 9"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 9
+              </p>
+            </div>
+
+            <div
+              class="rotate-[1deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="10.jpg"
+                alt="Momento 10"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 10
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-2deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="11.jpg"
+                alt="Momento 11"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 11
+              </p>
+            </div>
+
+            <div
+              class="rotate-[5deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[2deg]"
+            >
+              <img
+                src="12.jpg"
+                alt="Momento 12"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 12
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-5deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-2deg]"
+            >
+              <img
+                src="13.jpg"
+                alt="Momento 13"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 13
+              </p>
+            </div>
+
+            <div
+              class="rotate-[3deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[1deg]"
+            >
+              <img
+                src="14.jpg"
+                alt="Momento 14"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 14
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-1deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="15.jpg"
+                alt="Momento 15"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 15
+              </p>
+            </div>
+
+            <div
+              class="rotate-[4deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[2deg]"
+            >
+              <img
+                src="16.jpg"
+                alt="Momento 16"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 16
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-3deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-1deg]"
+            >
+              <img
+                src="17.jpg"
+                alt="Momento 17"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 17
+              </p>
+            </div>
+
+            <div
+              class="rotate-[2deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-0"
+            >
+              <img
+                src="18.jpg"
+                alt="Momento 18"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 18
+              </p>
+            </div>
+
+            <div
+              class="rotate-[-4deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[-2deg]"
+            >
+              <img
+                src="19.jpg"
+                alt="Momento 19"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 19
+              </p>
+            </div>
+
+            <div
+              class="rotate-[5deg] rounded-sm bg-white p-3 pb-8 shadow-polaroid transition duration-300 hover:z-10 hover:-translate-y-2 hover:rotate-[2deg]"
+            >
+              <img
+                src="20.jpg"
+                alt="Momento 20"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+              />
+              <p class="mt-4 text-center font-heading text-base text-slate-700">
+                momento 20
+              </p>
+            </div>
+          </div>
+        </section>-->
+
+        <section class="mx-auto max-w-4xl py-24">
+          <div
+            class="section-reveal rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-500/10 to-sky-400/5 p-8 text-center shadow-soft md:p-14"
+          >
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-200"
+            >
+              <i data-lucide="heart" class="h-7 w-7"></i>
+            </div>
+
+            <h2 class="mt-6 font-heading text-4xl md:text-5xl">
+              Feliz aniversário
+            </h2>
+
+            <div
+              class="mx-auto mt-6 max-w-2xl space-y-4 text-lg leading-8 text-slate-300"
+            >
+              <p>
+                Hoje é um dia muito especial! Talvez repetindo d++ isso nos
+                textos acima.
+              </p>
+
+              <p>
+                Enfim, espero de coração que você aproveite cada pedacinho deste
+                teu dia.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-3xl pb-24 text-center">
+          <div
+            class="section-reveal rounded-3xl border border-white/10 bg-white/5 p-8 shadow-soft backdrop-blur md:p-12"
+          >
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">
+              E agora...
+            </p>
+            <h3 class="mt-4 font-heading text-4xl text-white md:text-5xl">
+              chegou a hora de abrir o seu presente
+            </h3>
+            <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-slate-400">
+              Parabéns!!! Você conseguiu chegar até o final de todo esse texto
+              (espero que tenha lido TUDO). E espero de coração que tenha
+              gostado e que goste do presente.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        class="border-t border-white/10 px-6 py-8 text-center text-sm text-slate-500"
+      >
+        Feito com carinho.
+      </footer>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <script>
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const confettiPieces = Array.from({ length: 140 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight - window.innerHeight,
+        size: Math.random() * 8 + 4,
+        speedY: Math.random() * 2.5 + 1,
+        speedX: Math.random() * 1.5 - 0.75,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: Math.random() * 0.08 - 0.04,
+        color: [
+          "#60a5fa",
+          "#38bdf8",
+          "#f472b6",
+          "#facc15",
+          "#34d399",
+          "#ffffff",
+        ][Math.floor(Math.random() * 6)],
+      }));
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confettiPieces.forEach((piece) => {
+          ctx.save();
+          ctx.translate(piece.x, piece.y);
+          ctx.rotate(piece.rotation);
+          ctx.fillStyle = piece.color;
+          ctx.fillRect(
+            -piece.size / 2,
+            -piece.size / 2,
+            piece.size,
+            piece.size * 0.6,
+          );
+          ctx.restore();
+
+          piece.y += piece.speedY;
+          piece.x += piece.speedX;
+          piece.rotation += piece.rotationSpeed;
+
+          if (piece.y > canvas.height + 20) {
+            piece.y = -20;
+            piece.x = Math.random() * canvas.width;
+          }
+
+          if (piece.x > canvas.width + 20) piece.x = -20;
+          if (piece.x < -20) piece.x = canvas.width + 20;
+        });
+
+        requestAnimationFrame(drawConfetti);
+      }
+
+      drawConfetti();
+    </script>
+
+    <script>
+      function startExperience() {
+        const intro = document.getElementById("intro-screen");
+        intro.style.opacity = "0";
+        intro.style.transition = "opacity 0.6s ease";
+
+        setTimeout(() => {
+          intro.style.display = "none";
+        }, 600);
+      }
+    </script>
+  </body>
+</html>
